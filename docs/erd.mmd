@@ -1,0 +1,46 @@
+erDiagram
+    users {
+        SERIAL id PK
+        VARCHAR(150) full_name "NOT NULL"
+        VARCHAR(255) email UK "NOT NULL"
+        VARCHAR(255) password_hash "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL"
+        TIMESTAMPTZ updated_at "NOT NULL"
+    }
+
+    categories {
+        SERIAL id PK
+        VARCHAR(100) name UK "NOT NULL"
+        TEXT description "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL"
+    }
+
+    documents {
+        SERIAL id PK
+        VARCHAR(200) title "NOT NULL"
+        VARCHAR(220) slug UK "NOT NULL"
+        TEXT content "NOT NULL"
+        INTEGER user_id FK "NOT NULL, ON DELETE RESTRICT"
+        INTEGER category_id FK "NOT NULL, ON DELETE RESTRICT"
+        BOOLEAN is_published "NOT NULL, DEFAULT FALSE"
+        TIMESTAMPTZ deleted_at "NULL (soft delete)"
+        TIMESTAMPTZ created_at "NOT NULL"
+        TIMESTAMPTZ updated_at "NOT NULL"
+    }
+
+    tags {
+        SERIAL id PK
+        VARCHAR(50) name UK "NOT NULL"
+        TIMESTAMPTZ created_at "NOT NULL"
+    }
+
+    document_tags {
+        INTEGER document_id PK,FK "NOT NULL, ON DELETE CASCADE"
+        INTEGER tag_id PK,FK "NOT NULL, ON DELETE CASCADE"
+        TIMESTAMPTZ created_at "NOT NULL"
+    }
+
+    users ||--o{ documents : "authors (1:N)"
+    categories ||--o{ documents : "organizes (1:N)"
+    documents ||--o{ document_tags : "tagged via (1:N)"
+    tags ||--o{ document_tags : "assigned via (1:N)"

@@ -1,0 +1,22 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.local
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary / scratch artifacts
+*.log
+*.tmp
